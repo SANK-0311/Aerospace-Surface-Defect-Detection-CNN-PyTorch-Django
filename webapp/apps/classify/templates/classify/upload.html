@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">Classify Image</h3>
+        <form method="post" enctype="multipart/form-data" id="upload-form">{% csrf_token %}
+          <div id="drop" class="dragzone mb-3">
+            <p class="mb-1 fw-semibold">Drag & drop an image here</p>
+            <p class="text-secondary mb-2">or click to browse</p>
+            <input type="file" name="image" id="file-input" accept="image/*" class="form-control" required>
+          </div>
+          <div class="mb-3" id="preview" style="display:none;">
+            <img id="preview-img" class="thumb" alt="preview">
+          </div>
+          <button class="btn btn-primary" type="submit">Upload & Classify</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const drop = document.getElementById('drop');
+  const input = document.getElementById('file-input');
+  const preview = document.getElementById('preview');
+  const previewImg = document.getElementById('preview-img');
+
+  function showPreview(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      previewImg.src = e.target.result;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); drop.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) { input.files = e.dataTransfer.files; showPreview(file); }
+  });
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) showPreview(file);
+  });
+</script>
+{% endblock %}

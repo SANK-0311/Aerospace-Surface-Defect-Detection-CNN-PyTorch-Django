@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="mb-3">History</h3>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Image</th>
+            <th>Prediction</th>
+            <th>Confidence</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for j in jobs %}
+          <tr>
+            <td>{{ j.created_at|date:"Y-m-d H:i" }}</td>
+            <td><img src="{{ j.image.url }}" style="width:96px; border-radius:6px;"></td>
+            <td>{{ j.pred_class }}</td>
+            <td>{{ j.confidence|default:0|floatformat:2 }}</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'classify:result' j.pk %}">Open</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-center text-secondary">No jobs yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Home · Aero Surface Defects{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Aircraft Surface Defect Classifier</h2>
+        <p class="card-text text-secondary">
+          Upload an image and get a predicted defect class with confidence.
+        </p>
+        <a class="btn btn-primary" href="{% url 'classify:upload' %}">Classify an image →</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Quick Links</h5>
+        <ul class="list-unstyled mb-0">
+          <li><a href="{% url 'classify:history' %}">View your history</a></li>
+          <li><a href="{% url 'core:about' %}">About this project</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

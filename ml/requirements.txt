@@ -1,0 +1,12 @@
+torch
+torchvision
+torchaudio
+numpy
+pandas
+scikit-learn
+matplotlib
+opencv-python
+Pillow
+tqdm
+jupyter
+albumentations

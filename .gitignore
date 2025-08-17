@@ -1,0 +1,71 @@
+# ====================
+# Python
+# ====================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ====================
+# Virtualenv
+# ====================
+venv/
+env/
+ENV/
+.venv/
+.virtualenv/
+
+# ====================
+# Jupyter
+# ====================
+.ipynb_checkpoints
+
+# ====================
+# macOS & OS files
+# ====================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ====================
+# Django
+# ====================
+*.log
+local_settings.py
+db.sqlite3
+media/
+
+# ====================
+# PyTorch/ML outputs
+# ====================
+*.pt
+*.pth
+*.ckpt
+*.model
+runs/
+checkpoints/
+
+# ====================
+# Logs
+# ====================
+*.log
+
+# ====================
+# IDEs
+# ====================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ====================
+# Deployment
+# ====================
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+__pypackages__/
